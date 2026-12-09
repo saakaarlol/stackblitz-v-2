@@ -1,0 +1,688 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Integer Adventure</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #101b3d, #29245e, #45256c);
+    color: white;
+}
+
+header {
+    text-align: center;
+    padding: 35px 15px;
+    background: linear-gradient(120deg, #5636a8, #1767a5);
+}
+
+header h1 {
+    font-size: 42px;
+    margin: 5px;
+}
+
+header p {
+    font-size: 18px;
+}
+
+.stats {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 20px;
+}
+
+.stat {
+    background: #ffffff18;
+    border: 1px solid #ffffff40;
+    padding: 15px 25px;
+    border-radius: 15px;
+    min-width: 130px;
+    text-align: center;
+}
+
+.stat strong {
+    display: block;
+    font-size: 25px;
+    color: #ffd166;
+}
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+}
+
+.activities {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+.activity {
+    background: #ffffff14;
+    border: 1px solid #ffffff30;
+    border-radius: 18px;
+    padding: 20px;
+    transition: 0.2s;
+}
+
+.activity:hover {
+    transform: translateY(-5px);
+    background: #ffffff25;
+}
+
+.activity h3 {
+    margin-top: 0;
+}
+
+.activity p {
+    color: #ddd;
+    min-height: 42px;
+}
+
+button {
+    border: none;
+    padding: 12px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    background: #ffd166;
+    color: #222;
+    margin: 5px;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #ffb703;
+    transform: scale(1.04);
+}
+
+.game-box {
+    display: none;
+    margin-top: 25px;
+    background: #ffffff18;
+    border: 2px solid #ffffff40;
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+}
+
+.game-box h2 {
+    color: #ffd166;
+}
+
+.question {
+    font-size: 27px;
+    font-weight: bold;
+    margin: 25px 0;
+}
+
+.answers {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.answers button {
+    min-width: 90px;
+}
+
+input {
+    padding: 12px;
+    border-radius: 9px;
+    border: none;
+    font-size: 18px;
+    width: 140px;
+    text-align: center;
+}
+
+#feedback {
+    font-size: 18px;
+    min-height: 28px;
+    margin: 15px;
+    font-weight: bold;
+}
+
+.number-line {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 20px 0;
+}
+
+.number-line button {
+    min-width: 45px;
+    padding: 12px 8px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #ccc;
+}
+
+.progress-container {
+    background: #ffffff30;
+    border-radius: 20px;
+    height: 15px;
+    margin: 10px auto;
+    max-width: 350px;
+    overflow: hidden;
+}
+
+#progress {
+    background: #ffd166;
+    height: 100%;
+    width: 0%;
+    transition: 0.3s;
+}
+
+@media(max-width: 600px) {
+    header h1 {
+        font-size: 30px;
+    }
+
+    .question {
+        font-size: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>⚡ Integer Adventure ⚡</h1>
+    <p>Explore positive numbers, negative numbers, zero, opposites and the number line!</p>
+    <h2>🎮 Learn • Play • Level Up!</h2>
+</header>
+
+<section class="stats">
+    <div class="stat">⭐ Points<strong id="points">0</strong></div>
+    <div class="stat">🏆 Level<strong id="level">1</strong></div>
+    <div class="stat">🔥 Streak<strong id="streak">0</strong></div>
+    <div class="stat">🎯 Best Streak<strong id="best">0</strong></div>
+</section>
+
+<main>
+
+<h2>🚀 Choose Your Activity</h2>
+
+<div class="progress-container">
+    <div id="progress"></div>
+</div>
+<p style="text-align:center" id="progressText">0 points until your next level!</p>
+
+<section class="activities">
+
+    <div class="activity">
+        <h3>🧠 1. Integer Quiz</h3>
+        <p>Test your knowledge of positive and negative integers.</p>
+        <button onclick="startGame('quiz')">Play Quiz</button>
+    </div>
+
+    <div class="activity">
+        <h3>📏 2. Number Line Explorer</h3>
+        <p>Find where integers belong on the number line.</p>
+        <button onclick="startGame('line')">Explore</button>
+    </div>
+
+    <div class="activity">
+        <h3>🔄 3. Opposite Number Match</h3>
+        <p>Find the opposite of a given integer.</p>
+        <button onclick="startGame('opposite')">Play Match</button>
+    </div>
+
+    <div class="activity">
+        <h3>⏱️ 4. Speed Challenge</h3>
+        <p>Answer as many integer questions as you can in 30 seconds.</p>
+        <button onclick="startGame('speed')">Start Timer</button>
+    </div>
+
+    <div class="activity">
+        <h3>➕ 5. Integer Addition</h3>
+        <p>Practice adding positive and negative integers.</p>
+        <button onclick="startGame('addition')">Start Adding</button>
+    </div>
+
+    <div class="activity">
+        <h3>➖ 6. Integer Subtraction</h3>
+        <p>Practice subtracting positive and negative integers.</p>
+        <button onclick="startGame('subtraction')">Start Subtracting</button>
+    </div>
+
+    <div class="activity">
+        <h3>🕵️ 7. Number Detective</h3>
+        <p>Decide if a number is positive, negative, or zero.</p>
+        <button onclick="startGame('detective')">Investigate</button>
+    </div>
+
+    <div class="activity">
+        <h3>🗂️ 8. Integer Sorting Game</h3>
+        <p>Sort integers from smallest to largest.</p>
+        <button onclick="startGame('sorting')">Start Sorting</button>
+    </div>
+
+    <div class="activity">
+        <h3>🔍 9. Missing Number Challenge</h3>
+        <p>Find the missing integer in a number pattern.</p>
+        <button onclick="startGame('missing')">Find It</button>
+    </div>
+
+    <div class="activity">
+        <h3>👑 10. Integer Boss Battle</h3>
+        <p>Challenge yourself with a final integer test!</p>
+        <button onclick="startGame('boss')">Fight Boss</button>
+    </div>
+
+</section>
+
+<section class="game-box" id="gameBox">
+    <h2 id="gameTitle">Game</h2>
+    <p id="gameDescription"></p>
+    <div id="timer"></div>
+    <div class="question" id="question"></div>
+    <div class="answers" id="answers"></div>
+    <div id="feedback"></div>
+    <p id="gameProgress"></p>
+    <button onclick="nextQuestion()">Next Question ➜</button>
+    <button onclick="closeGame()">Close Game ✖</button>
+</section>
+
+</main>
+
+<footer>
+    <h3>⚡ Integer Adventure</h3>
+    <p>Keep practicing and become an Integer Champion!</p>
+</footer>
+
+<script>
+let points = 0;
+let streak = 0;
+let bestStreak = 0;
+
+let currentGame = "";
+let correctAnswer = null;
+let questionCount = 0;
+let speedTime = 30;
+let timerInterval = null;
+let answered = false;
+let sortValues = [];
+
+const gameBox = document.getElementById("gameBox");
+
+const gameNames = {
+    quiz: "🧠 Integer Quiz",
+    line: "📏 Number Line Explorer",
+    opposite: "🔄 Opposite Number Match",
+    speed: "⏱️ Speed Challenge",
+    addition: "➕ Integer Addition",
+    subtraction: "➖ Integer Subtraction",
+    detective: "🕵️ Number Detective",
+    sorting: "🗂️ Integer Sorting Game",
+    missing: "🔍 Missing Number Challenge",
+    boss: "👑 Integer Boss Battle"
+};
+
+function randomInt(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+function updateStats() {
+    document.getElementById("points").textContent = points;
+    document.getElementById("level").textContent =
+        Math.floor(points / 50) + 1;
+    document.getElementById("streak").textContent = streak;
+    document.getElementById("best").textContent = bestStreak;
+
+    let progress = points % 50;
+    document.getElementById("progress").style.width =
+        progress / 50 * 100 + "%";
+
+    document.getElementById("progressText").textContent =
+        (50 - progress) + " points until your next level!";
+}
+
+function addPoints(amount) {
+    points += amount;
+    streak++;
+
+    if (streak > bestStreak) {
+        bestStreak = streak;
+    }
+
+    updateStats();
+}
+
+function wrongAnswer() {
+    streak = 0;
+    updateStats();
+}
+
+function startGame(game) {
+    clearInterval(timerInterval);
+
+    currentGame = game;
+    questionCount = 0;
+    speedTime = 30;
+
+    gameBox.style.display = "block";
+    document.getElementById("gameTitle").textContent = gameNames[game];
+
+    document.getElementById("feedback").textContent = "";
+    document.getElementById("gameDescription").textContent =
+        "Answer correctly to earn points!";
+
+    document.getElementById("timer").textContent = "";
+    document.getElementById("gameProgress").textContent = "";
+
+    gameBox.scrollIntoView({ behavior: "smooth" });
+
+    if (game === "speed") {
+        startSpeedTimer();
+    }
+
+    nextQuestion();
+}
+
+function startSpeedTimer() {
+    document.getElementById("timer").textContent =
+        "⏱️ Time: " + speedTime + " seconds";
+
+    timerInterval = setInterval(() => {
+        speedTime--;
+
+        document.getElementById("timer").textContent =
+            "⏱️ Time: " + speedTime + " seconds";
+
+        if (speedTime <= 0) {
+            clearInterval(timerInterval);
+            document.getElementById("question").textContent =
+                "⏰ Time is up!";
+            document.getElementById("answers").innerHTML = "";
+            document.getElementById("feedback").textContent =
+                "You scored " + questionCount + " correct answers!";
+        }
+    }, 1000);
+}
+
+function nextQuestion() {
+    if (currentGame === "speed" && speedTime <= 0) return;
+
+    answered = false;
+
+    document.getElementById("feedback").textContent = "";
+    document.getElementById("answers").innerHTML = "";
+    document.getElementById("gameProgress").textContent =
+        "Questions answered: " + questionCount;
+
+    let a = randomInt(-10, 10);
+    let b = randomInt(-10, 10);
+
+    let question = "";
+    let options = [];
+
+    switch (currentGame) {
+
+        case "quiz": {
+            let questions = [
+                {
+                    q: "Which number is a positive integer?",
+                    answer: "5",
+                    options: ["-5", "5", "0"]
+                },
+                {
+                    q: "Which number is a negative integer?",
+                    answer: "-8",
+                    options: ["8", "0", "-8"]
+                },
+                {
+                    q: "What is neither positive nor negative?",
+                    answer: "Zero",
+                    options: ["-1", "Zero", "1"]
+                },
+                {
+                    q: "Which number is greater?",
+                    answer: "-2",
+                    options: ["-2", "-7", "-9"]
+                },
+                {
+                    q: "Which number is an integer?",
+                    answer: "-12",
+                    options: ["2.5", "-12", "3.7"]
+                }
+            ];
+
+            let item = questions[randomInt(0, questions.length - 1)];
+            question = item.q;
+            correctAnswer = item.answer;
+            options = item.options;
+            break;
+        }
+
+        case "line": {
+            let target = randomInt(-10, 10);
+            question = "Find " + target + " on the number line!";
+            correctAnswer = target;
+            options = [];
+            for (let i = -10; i <= 10; i++) options.push(i);
+            break;
+        }
+
+        case "opposite": {
+            let n = randomInt(-15, 15);
+            question = "What is the opposite of " + n + "?";
+            correctAnswer = -n;
+            options = [n, -n, n + 1, -n - 2];
+            options = [...new Set(options)];
+            break;
+        }
+
+        case "speed": {
+            question = "What is " + a + " + " + b + "?";
+            correctAnswer = a + b;
+            options = makeOptions(correctAnswer);
+            break;
+        }
+
+        case "addition": {
+            question = "Calculate: " + a + " + (" + b + ")";
+            correctAnswer = a + b;
+            options = makeOptions(correctAnswer);
+            break;
+        }
+
+        case "subtraction": {
+            question = "Calculate: " + a + " - (" + b + ")";
+            correctAnswer = a - b;
+            options = makeOptions(correctAnswer);
+            break;
+        }
+
+        case "detective": {
+            let n = randomInt(-20, 20);
+            question = "Classify the number " + n + ".";
+            correctAnswer = n > 0 ? "Positive" :
+                            n < 0 ? "Negative" : "Zero";
+            options = ["Positive", "Negative", "Zero"];
+            break;
+        }
+
+        case "sorting": {
+            sortValues = [];
+            while (sortValues.length < 4) {
+                let value = randomInt(-15, 15);
+                if (!sortValues.includes(value)) sortValues.push(value);
+            }
+
+            let sorted = [...sortValues].sort((x, y) => x - y);
+            correctAnswer = sorted.join(",");
+            question = "Put these numbers in order from smallest to largest:";
+            options = sortValues;
+            break;
+        }
+
+        case "missing": {
+            let start = randomInt(-10, 5);
+            let step = randomInt(1, 4);
+            if (Math.random() > 0.5) step *= -1;
+
+            let sequence = [
+                start,
+                start + step,
+                start + step * 2,
+                start + step * 3,
+                start + step * 4
+            ];
+
+            let missingIndex = randomInt(1, 3);
+            correctAnswer = sequence[missingIndex];
+
+            sequence[missingIndex] = "?";
+            question = "Find the missing number: " + sequence.join(" , ");
+            options = makeOptions(correctAnswer);
+            break;
+        }
+
+        case "boss": {
+            let type = randomInt(1, 3);
+
+            if (type === 1) {
+                question = "BOSS: " + a + " + (" + b + ") = ?";
+                correctAnswer = a + b;
+            } else if (type === 2) {
+                question = "BOSS: " + a + " - (" + b + ") = ?";
+                correctAnswer = a - b;
+            } else {
+                let n = randomInt(-20, 20);
+                question = "BOSS: What is the opposite of " + n + "?";
+                correctAnswer = -n;
+            }
+
+            options = makeOptions(correctAnswer);
+            break;
+        }
+    }
+
+    document.getElementById("question").textContent = question;
+
+    if (currentGame === "sorting") {
+        options.forEach(value => {
+            let btn = document.createElement("button");
+            btn.textContent = value;
+            btn.onclick = () => chooseSort(value, btn);
+            document.getElementById("answers").appendChild(btn);
+        });
+
+        let submit = document.createElement("button");
+        submit.textContent = "Check Order";
+        submit.onclick = checkSorting;
+        document.getElementById("answers").appendChild(submit);
+
+        return;
+    }
+
+    options = shuffle(options);
+
+    options.forEach(option => {
+        let btn = document.createElement("button");
+        btn.textContent = option;
+        btn.onclick = () => checkAnswer(option, btn);
+        document.getElementById("answers").appendChild(btn);
+    });
+}
+
+function makeOptions(answer) {
+    let options = [answer];
+
+    while (options.length < 4) {
+        let wrong = answer + randomInt(-10, 10);
+        if (!options.includes(wrong)) options.push(wrong);
+    }
+
+    return options;
+}
+
+function shuffle(array) {
+    return [...array].sort(() => Math.random() - 0.5);
+}
+
+function checkAnswer(answer, button) {
+    if (answered) return;
+    answered = true;
+
+    if (String(answer) === String(correctAnswer)) {
+        document.getElementById("feedback").textContent =
+            "🎉 Correct! Great job! +10 points";
+        addPoints(10);
+        questionCount++;
+    } else {
+        document.getElementById("feedback").textContent =
+            "❌ Not quite! The correct answer is " + correctAnswer;
+        wrongAnswer();
+    }
+
+    document.getElementById("gameProgress").textContent =
+        "Questions answered correctly: " + questionCount;
+
+    if (button) button.style.background = "#8ce99a";
+}
+
+let selectedSort = [];
+
+function chooseSort(value, button) {
+    if (answered) return;
+
+    selectedSort.push(value);
+    button.disabled = true;
+    button.style.background = "#8ce99a";
+}
+
+function checkSorting() {
+    if (answered) return;
+
+    if (selectedSort.length !== 4) {
+        document.getElementById("feedback").textContent =
+            "Choose all four numbers first!";
+        return;
+    }
+
+    answered = true;
+
+    if (selectedSort.join(",") === correctAnswer) {
+        document.getElementById("feedback").textContent =
+            "🎉 Perfect sorting! +10 points";
+        addPoints(10);
+        questionCount++;
+    } else {
+        document.getElementById("feedback").textContent =
+            "❌ Try again! Correct order: " + correctAnswer;
+        wrongAnswer();
+    }
+}
+
+function closeGame() {
+    clearInterval(timerInterval);
+    gameBox.style.display = "none";
+    currentGame = "";
+}
+
+updateStats();
+</script>
+
+</body>
+</html>
